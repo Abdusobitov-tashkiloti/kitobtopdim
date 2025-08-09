@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajoyib Kitoblar - Bilimlar Xazina</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Umumiy stil */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #2ecc71;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-box input {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+        
+        .search-box button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-box button:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Books section */
+        .books-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .books-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            position: relative;
+        }
+        
+        .books-section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 15px auto 0;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+        
+        .filter-buttons button {
+            padding: 8px 20px;
+            border: none;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .filter-buttons button.active, 
+        .filter-buttons button:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .book-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .book-cover {
+            height: 200px;
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .book-info {
+            padding: 20px;
+        }
+        
+        .book-info h3 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .book-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .download-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .download-btn:hover {
+            background-color: var(--accent-color);
+        }
+        
+        /* About section */
+        .about-section {
+            padding: 80px 0;
+            background-color: var(--light-color);
+        }
+        
+        .about-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            position: relative;
+        }
+        
+        .about-section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 15px auto 0;
+        }
+        
+        .about-section p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        /* Contact section */
+        .contact-section {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .contact-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            position: relative;
+        }
+        
+        .contact-section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 15px auto 0;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--accent-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .social-links {
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            .search-box {
+                margin-top: 20px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-buttons button {
+                width: 80%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-book-open"></i>
+                <span>KITOP TOPDIM</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#bosh-sahifa">Bosh Sahifa</a></li>
+                    <li><a href="#kitoblar">Kitoblar</a></li>
+                    <li><a href="#biz-haqimizda">Biz Haqimizda</a></li>
+                    <li><a href="#bog'lanish">Bog'lanish</a></li>
+                </ul>
+            </nav>
+            <div class="search-box">
+                <input type="text" placeholder="Kitob qidirish..." id="searchInput">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="bosh-sahifa">
+        <div class="container">
+            <h1>KITOB TOPDIM</h1>
+            <p>Kitoblarni bepul o'qishingiz mumkin !</p>
+            <a href="#kitoblar" class="btn">Kitoblarni Ko'rish</a>
+        </div>
+    </section>
+
+    <section class="books-section" id="kitoblar">
+        <div class="container">
+            <h2>Bizning Kitoblar Kolleksiyamiz</h2>
+            <div class="filter-buttons">
+                <button class="active" data-filter="all">Barchasi</button>
+                <button data-filter="psixologiya">Psixologiya</button>
+                <button data-filter="muvaffaqiyat">Muvaffaqiyat</button>
+                <button data-filter="til">Til O'rganish</button>
+                <button data-filter="boshqa">Boshqa</button>
+            </div>
+            <div class="books-grid" id="booksContainer">
+                <!-- Kitoblar ro'yxati -->
+                <div class="book-card" data-category="psixologiya">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Hokimiyatning 48 qonuni</h3>
+                        <p>Robert Greene</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Hokimyatning 48 qonuni.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="psixologiya">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Tasir Psixologiyasi</h3>
+                        <p>Robert Cialdini</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Ta'sir psixologiyasi Robert Chaldini.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="muvaffaqiyat">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Nutq va Notiqlik sanati</h3>
+                        <p>Dale Carnegie</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Nutq va Notiqlik (1).pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="muvaffaqiyat">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Dangasalikni yengish</h3>
+                        <p>Noma'lum muallif</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\“Dangasalikni yengishning 5 xil usuli” (1).pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="boshqa">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Shokir aka</h3>
+                        <p>O'zbek adabiyoti</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Shokir aka_.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="boshqa">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Kompyuter savodxonligi</h3>
+                        <p>Texnologiya</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\1_kompyuter_savodxonligi.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="muvaffaqiyat">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Daftar xoshiyatidagi bitiklar</h3>
+                        <p>Motivatsion</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Daftar hoshiyasidagi bitiklar.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="muvaffaqiyat">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Muvaffaqiyat kaliti</h3>
+                        <p>Biznes va muvaffaqiyat</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Deyl Karnegi.Muvaffaqiyat kaliti (1).pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="muvaffaqiyat">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>To'g'ri maqsad qiling</h3>
+                        <p>Shaxsiy rivojlanish</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\To'g'ri maqsad qo'ying.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="psixologiya">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Insonning fikirlashi</h3>
+                        <p>Psixologiya</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Insonning fikrlashi - Jeyms Allen.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="muvaffaqiyat">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Muvaffaqiyat siri</h3>
+                        <p>Biznes va muvaffaqiyat</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Deyl Karnegi.Muvaffaqiyat kaliti.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="psixologiya">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Notiqlik san'ati</h3>
+                        <p>Kommunikatsiya</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Deyl Karnegi.Muvaffaqiyat kaliti.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="muvaffaqiyat">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>O'yla va boy bo'l</h3>
+                        <p>Napoleon Hill</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\O‘yla va boy bo‘l [@kitoblar_pdf].pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="psixologiya">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>O'z o'ziga ishonch xosil qilish va notiqlik siri</h3>
+                        <p>Shaxsiy rivojlanish</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\[@kitoblar1] Òz-òziga ishonch hosil qilish va notiqlik.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="til">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Million dollorlik xatolar (Rus tilida)</h3>
+                        <p>Til o'rganish</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Million dollarlik xatolar [@kitoblar_pdf].pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="psixologiya">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Ong osti sirlari</h3>
+                        <p>Psixologiya</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Ong osti sirlari.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="til">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Rus tilini o'rganamiz</h3>
+                        <p>Til o'rganish</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Rus tilini o'rganamiz.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="psixologiya">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Tana tili - manipulatsiya san'ati</h3>
+                        <p>Psixologiya</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Tana Tili - Manipulyatsiya San'ati.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="psixologiya">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Insonni organish ilmi</h3>
+                        <p>Psixologiya</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Insonni o‘rganish ilmi.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="book-card" data-category="psixologiya">
+                    <div class="book-cover">
+                        <i class="fas fa-book" style="font-size: 3rem; color: #777;"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3>Do'st ortirish va odamlarga tasir o'tkazish siri</h3>
+                        <p>Psixologiya</p>
+                        <a href="c:\Users\Windows 11\Downloads\Telegram Desktop\Do'st_orttirish_va_odamlarga_ta'sir_o'tkazish_Manipulyatsiya_San'ati.pdf" class="download-btn" download>
+                            <i class="fas fa-download"></i> O'qish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="biz-haqimizda">
+        <div class="container">
+            <h2>Biz Haqimizda</h2>
+            <p>"Kitob Topdim" - bu bilim va tafakkur olamiga qiziqishi bor har bir inson uchun yaratilgan platforma. Bizning maqsadimiz - o'quvchilarimizga eng yaxshi kitoblarni bepul taqdim etish va ularga yangi bilimlar olish imkoniyatini yaratish. Bizda psixologiya, shaxsiy rivojlanish, biznes, texnologiya va boshqa ko'plab sohalarga oid kitoblarni topishingiz mumkin.</p>
+        </div>
+    </section>
+
+    <section class="contact-section" id="bog'lanish">
+        <div class="container">
+            <h2>Biz bilan bog'laning</h2>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Ismingiz</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email manzilingiz</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Xabaringiz</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Xabarni yuborish</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="footer-links">
+                    <a href="#bosh-sahifa">Bosh Sahifa</a>
+                    <a href="#kitoblar">Kitoblar</a>
+                    <a href="#biz-haqimizda">Biz Haqimizda</a>
+                    <a href="#bog'lanish">Bog'lanish</a>
+                    <a href="#">Foydalanish shartlari</a>
+                    <a href="#">Maxfiylik siyosati</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2025 Ajoyib Kitoblar. Barcha huquqlar himoyalangan.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Filter books by category
+        document.querySelectorAll('.filter-buttons button').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                document.querySelectorAll('.filter-buttons button').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                const books = document.querySelectorAll('.book-card');
+                
+                books.forEach(book => {
+                    if (filter === 'all' || book.getAttribute('data-category') === filter) {
+                        book.style.display = 'block';
+                    } else {
+                        book.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Search functionality
+        document.querySelector('.search-box button').addEventListener('click', searchBooks);
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                searchBooks();
+            }
+        });
+        
+        function searchBooks() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const books = document.querySelectorAll('.book-card');
+            
+            books.forEach(book => {
+                const title = book.querySelector('h3').textContent.toLowerCase();
+                const author = book.querySelector('p').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || author.includes(searchTerm)) {
+                    book.style.display = 'block';
+                } else {
+                    book.style.display = 'none';
+                }
+            });
+        }
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Xabaringiz uchun rahmat! Tez orada siz bilan bog\'lanamiz.');
+            this.reset();
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
